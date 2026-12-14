@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THIEN SYSTEM - PREMIUM</title>
+    <script src="https://cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@3/dist/fp.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="splash"><img src="https://cdn.phototourl.com/anon/2026-12-13-365970ad-c8a7-40de-9fb6-d2e57c8254ab.gif"></div>
+
+    <div id="welcome-gif">
+        <img src="https://cdn.imagetourls.com/uploads/tyImg/13ynnAVRu.gif" alt="Welcome">
+    </div>
+
+    <div id="login-box">
+        <div class="logo-text">THIEN <span>MOD</span></div>
+        <div class="device-id" id="deviceIdDisplay">ID Thiết bị: Đang tải...</div>
+        <input type="text" id="keyInput" placeholder="NHẬP KEY BẢN QUYỀN...">
+        <button class="btn" onclick="checkKey()">XÁC THỰC KEY</button>
+        <div class="error" id="errorMsg"></div>
+    </div>
+
+    <div class="contact-box" id="contact-box">
+        <h3>MUA KEY LIÊN HỆ ZALO</h3>
+        <img src="https://cdn.phototourl.com/member/2026-12-13-3ed6d4bc-1f6b-459b-bc95-cbffabda2a6f.jpg" alt="QR Zalo">
+        <p>SĐT: 84355799773</p>
+    </div>
+
+    <div id="tool-box">
+        <div class="user-info">
+            <div>KEY: <span id="currentKeyText">...</span></div>
+            <div>HẠN: <span id="keyExpireText">...</span></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">01 / SOURCE</div>
+            <div class="section-title">📁 Chọn file gốc</div>
+            <div class="source-box" onclick="document.getElementById('fileInput').click()">
+                <div style="font-size: 24px; color: #00aaff; margin-bottom: 10px;">📄</div>
+                <div style="font-weight: bold;">Chọn file gốc</div>
+                <div id="fileInfo" class="file-info">Chưa chọn file</div>
+            </div>
+            <input type="file" id="fileInput" onchange="handleFileSelect(event)">
+        </div>
+
+        <div class="section">
+            <div class="section-header">02 / PRESETS</div>
+            <div class="section-title">📦 NẠP MẪU HEX</div>
+            
+            <div class="preset-btn" onclick="patchFeature('Aimlock')">
+                <div class="preset-icon">🎯</div>
+                <div class="preset-text"><div class="preset-title">AIMLOCK</div><div class="preset-sub">Ghim đầu địch</div></div>
+            </div>
+
+            <div class="preset-btn" onclick="patchFeature('AimBung')">
+                <div class="preset-icon">🛰️</div>
+                <div class="preset-text"><div class="preset-title">AIM BỤNG</div><div class="preset-sub">Ghim thân địch</div></div>
+            </div>
+
+            <div class="preset-btn" onclick="patchFeature('MagicBullet')">
+                <div class="preset-icon">✨</div>
+                <div class="preset-text"><div class="preset-title">MAGIC BULLET</div><div class="preset-sub">Đạn xuyên tường</div></div>
+            </div>
+
+            <div class="preset-btn" onclick="patchFeature('AimDrag')">
+                <div class="preset-icon">💥</div>
+                <div class="preset-text"><div class="preset-title">AIM DRAG</div><div class="preset-sub">Kéo tâm bắn</div></div>
+            </div>
+
+            <div class="preset-btn" onclick="patchFeature('DauXuongCu')">
+                <div class="preset-icon">👤</div>
+                <div class="preset-text"><div class="preset-title">ĐẦU XUỐNG CU</div><div class="preset-sub">Patch 2 vị trí</div></div>
+            </div>
+
+            <div class="preset-btn" onclick="patchFeature('AimNeck')">
+                <div class="preset-icon">🦒</div>
+                <div class="preset-text"><div class="preset-title">AIM NECK</div><div class="preset-sub">Ghim cổ</div></div>
+            </div>
+
+            <div class="preset-btn" onclick="patchFeature('AimNeckNguc')">
+                <div class="preset-icon">🫁</div>
+                <div class="preset-text"><div class="preset-title">AIM NECK + NGỰC</div><div class="preset-sub">Ghim cổ và ngực</div></div>
+            </div>
+
+            <div class="preset-btn" onclick="patchFeature('AimCoDai')">
+                <div class="preset-icon">🦕</div>
+                <div class="preset-text"><div class="preset-title">AIM CỔ DÀI</div><div class="preset-sub">Patch 3 vị trí</div></div>
+            </div>
+        </div>
+
+        <a id="downloadBtn" class="btn-download">TẢI FILE ĐÃ PATCH</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>* { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+
+body {
+    background-color: #050505; color: #fff; min-height: 100vh; padding: 20px;
+    background-image: url('https://cdn.phototourl.com/anon/2026-12-13-b59226b9-46d0-418f-b83b-e4ea8e53ded9.gif');
+    background-size: cover; background-position: center; background-attachment: fixed;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: -1; }
+
+#splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s; }
+#splash img { width: 80%; max-width: 400px; }
+
+#welcome-gif { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 9998; flex-direction: column; }
+#welcome-gif img { width: 80%; max-width: 400px; border-radius: 15px; box-shadow: 0 0 30px #00ff88; }
+
+#login-box { background: rgba(10, 15, 12, 0.9); border: 1px solid #00ff88; border-radius: 20px; width: 100%; max-width: 400px; padding: 30px; box-shadow: 0 0 40px rgba(0, 255, 136, 0.2); backdrop-filter: blur(10px); text-align: center; margin-bottom: 20px;}
+.logo-text { font-size: 28px; font-weight: 900; color: #fff; text-transform: uppercase; text-shadow: 0 0 15px #00ff88; margin-bottom: 10px;}
+.logo-text span { color: #00ff88; }
+.device-id { font-size: 10px; color: #888; margin-bottom: 15px; word-break: break-all; }
+
+input[type="text"] { width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: #00ff88; border-radius: 8px; margin-bottom: 15px; text-align: center; font-weight: bold; text-transform: uppercase; outline: none; }
+.btn { width: 100%; padding: 15px; background: #00ff88; color: #000; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-transform: uppercase; font-size: 16px; }
+.error { color: #ff3333; font-size: 13px; margin-top: 10px; font-weight: bold; min-height: 15px; }
+
+.contact-box { background: rgba(10, 15, 12, 0.9); border: 1px solid #333; border-radius: 12px; width: 100%; max-width: 400px; padding: 15px; text-align: center; }
+.contact-box h3 { color: #00ff88; font-size: 16px; margin-bottom: 10px; }
+.contact-box img { width: 100%; max-width: 250px; border-radius: 8px; border: 1px solid #00ff88; margin-bottom: 10px; }
+.contact-box p { color: #fff; font-weight: bold; font-size: 14px; }
+
+#tool-box { display: none; width: 100%; max-width: 420px; background: rgba(15, 20, 25, 0.95); border-radius: 20px; border: 1px solid #333; padding: 20px; box-shadow: 0 0 30px rgba(0,0,0,0.5); backdrop-filter: blur(10px); margin-bottom: 20px;}
+
+.user-info { display: flex; justify-content: space-between; align-items: center; background: #111a22; border: 1px solid #00ff88; border-radius: 8px; padding: 10px 15px; margin-bottom: 20px; font-size: 12px; }
+.user-info span { color: #00ff88; font-weight: bold; }
+
+.section { margin-bottom: 25px; }
+.section-header { color: #00aaff; font-size: 12px; font-weight: bold; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
+.section-title { font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+
+.source-box { border: 1px dashed #00aaff; border-radius: 10px; padding: 30px; text-align: center; cursor: pointer; background: rgba(0, 170, 255, 0.05); transition: 0.3s; }
+.source-box:hover { background: rgba(0, 170, 255, 0.1); }
+.file-info { color: #00ff88; font-size: 12px; margin-top: 10px; font-weight: bold; word-break: break-all; }
+
+.preset-btn { display: flex; align-items: center; gap: 15px; background: #111a22; border: 1px solid #223344; padding: 15px; border-radius: 10px; cursor: pointer; margin-bottom: 10px; transition: 0.3s; }
+.preset-btn:hover { border-color: #00aaff; background: #16222e; }
+.preset-icon { font-size: 24px; }
+.preset-text { text-align: left; }
+.preset-title { color: #fff; font-weight: bold; font-size: 14px; text-transform: uppercase; }
+.preset-sub { color: #668899; font-size: 12px; margin-top: 3px; }
+
+.btn-download { display: none; width: 100%; padding: 16px; background: linear-gradient(90deg, #00ff88, #00cc66); color: #000; border: none; border-radius: 10px; font-size: 16px; font-weight: 900; text-transform: uppercase; cursor: pointer; margin-top: 15px; text-align: center; text-decoration: none; box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3); }
+
+input[type="file"] { display: none; }// ==========================================
+// CẤU HÌNH BẢO MẬT
+// ==========================================
+// Chỉ cho phép chạy trên GitHub Pages của mày (Thay bằng link web của mày)
+const ALLOWED_DOMAIN = "tranphithien434.github.io"; // Thay bằng link thực tế
+if (window.location.hostname !== ALLOWED_DOMAIN && window.location.hostname !== "localhost") {
+    document.body.innerHTML = "<h1 style='color:red;text-align:center;margin-top:50px;'>LỖI BẢO MẬT: WEB NÀY ĐÃ BỊ ĐÁNH CẮP!</h1>";
+    throw new Error("Domain không hợp lệ");
+}
+
+// Chặn F12, Chuột phải
+document.addEventListener('contextmenu', event => event.preventDefault());
+document.onkeydown = function(e) {
+    if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) || (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) || (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) {
+        return false;
+    }
+};
+
+const API_URL = "https://baomatsieucao.onrender.com"; 
+    
+// ==========================================
+// MÃ HÓA BYTES (DẠNG MÀU RGB BẢO MẬT)
+// ==========================================
+const C = (arr) => arr.map(c => c.replace('#','')).join(' ');
+
+const _0xC = {
+    'Aimlock': ["#3169", "#74EB", "#4546", "#9FBE", "#55DC", "#98BD", "#BD37", "#06B6", "#0000", "#00BF", "#B22F", "#3F43", "#3273", "#3666", "#037B", "#3576", "#1CC7", "#3F76", "#1CC7", "#3F76", "#1CC7", "#3F10", "#0000", "#0062", "#6F6E", "#655F", "#4865", "#6164", "#0000", "#0000", "#0000", "#23AA", "#A6B8", "#B2F7", "#1FA4"],
+    'AimBung': ["#3169", "#74EB", "#0791", "#5ABC", "#0A57", "#66BB", "#1E21", "#48BA", "#2AC2", "#CF3B", "#EEA3", "#4240", "#E8B1", "#173D", "#E399", "#7F3F", "#721C", "#C73F", "#721C", "#C73F", "#721C", "#C73F", "#1000", "#0000", "#626F", "#6E65", "#5F48", "#6561", "#6400", "#0000", "#0000", "#0023", "#AAA6", "#B8B2", "#F71F", "#A4"],
+    'MagicBullet': ["#3169", "#74EB", "#170E", "#743F", "#EA5B", "#66BB", "#1004", "#48BA", "#C6BF", "#CF3B", "#0DFC", "#283D", "#03B2", "#17BD", "#E599", "#7F3F", "#0000", "#2041", "#0000", "#6041", "#0000", "#2041", "#0F00", "#0000", "#626F", "#6E65", "#5F53", "#7069", "#6E65", "#3100", "#0000", "#0000", "#23AA", "#A6B8", "#B2F7", "#1FA4"],
+    'AimDrag': ["#3169", "#74EB", "#8929", "#C5BE", "#16DC", "#98BD", "#BB82", "#97B4", "#0000", "#0000", "#BFB2", "#2F3F", "#4332", "#7336", "#6603", "#7B35", "#721C", "#C73F", "#721C", "#C73F", "#721C", "#C73F", "#1000", "#0000", "#626F", "#6E65", "#5F48", "#6561", "#6400", "#0000", "#0000", "#0023", "#AAA6", "#B8B2", "#F71F", "#A4"],
+    'AimNeck': ["#3169", "#74EB", "#BD7D", "#7ABE", "#668E", "#81BB", "#14FE", "#CCB1", "#0000", "#0000", "#AFEC", "#2B40", "#BD37", "#06B7", "#931A", "#5AB7", "#0000", "#C03F", "#0000", "#C03F", "#0000", "#C03F", "#1000", "#0000", "#626F", "#6E65", "#5F48", "#6561", "#6400", "#0000", "#0000", "#0023", "#AAA6", "#B8B2", "#F71F", "#A4"],
+    'AimNeckNguc': ["#3169", "#74EB", "#4801", "#52BE", "#A0E1", "#0D3D", "#BD37", "#06B6", "#0000", "#0000", "#AFEC", "#6B40", "#B5FE", "#16B7", "#82A8", "#7BB7", "#5206", "#9E3F", "#5206", "#9E3F", "#5206", "#9E3F", "#1000", "#0000", "#626F", "#6E65", "#5F48", "#6561", "#6400", "#0000", "#0000", "#0023", "#AAA6", "#B8B2", "#F71F", "#A4"],
+    'DauXuongCu': [
+        ["#3000", "#0005", "#5E56", "#BD42", "#6065", "#3CCE", "#728A", "#BDCF", "#28B8", "#AA15", "#EBA8", "#B423", "#53E8", "#3DF5", "#587E", "#3F14", "#AE87", "#3F71", "#3DCA", "#3E3D", "#0AA7", "#3F09", "#0000", "#0062", "#6F6E", "#655F", "#4865", "#6164", "#0000", "#006E", "#7821", "#8224", "#1A56", "#78DC", "#2C3B", "#BDB8", "#BE92", "#BBC2", "#31A4", "#BC30", "#7FD3", "#3CA5", "#5AB0", "#BD8D", "#930F", "#BE9A", "#6C7C", "#3FFF", "#FF7F", "#3F01", "#0080", "#3F00", "#0080", "#3F13", "#0000", "#00"],
+        ["#0000", "#0000", "#2B00", "#0000", "#A4FC", "#1EBD", "#668E", "#81BB", "#B8FE", "#CCB1", "#5631", "#38AA", "#AC5D", "#6AB4", "#892B", "#A13D", "#C034", "#7F3F", "#0000", "#803F", "#0000", "#803F", "#0000", "#803F", "#0900", "#0000", "#626F", "#6E65", "#5F48", "#6561", "#6400", "#0000", "#006E", "#7821", "#82A1", "#58C3", "#0575", "#C3DF", "#BDF5", "#48CD", "#B8D7", "#4395", "#AF21", "#0A19", "#AA8B", "#CE33", "#B48A", "#4C77", "#3D72", "#887F", "#3F00", "#0080", "#3F00", "#0080", "#3F00", "#0080", "#3F0B", "#0000", "#00"]
+    ],
+    'AimCoDai': [
+        ["#3000", "#0000", "#C2C3", "#36BD", "#668E", "#81BB", "#14FE", "#CCB1", "#CF28", "#B8AA", "#15EB", "#A8B4", "#2353", "#E83D", "#F558", "#7E3F", "#FEFF", "#7F3F", "#FEFF", "#7F3F", "#0000", "#803F", "#0900", "#0000", "#626F", "#6E65", "#5F48", "#6561", "#6400", "#0000", "#006E", "#7821", "#82A1", "#58C3", "#05DC", "#2C3B", "#BDB8", "#BE92", "#BBC2", "#31A4", "#BC30", "#7FD3", "#3CA5", "#5AB0", "#BD8D", "#930F", "#BE9A", "#6C7C", "#3FFF", "#FF7F", "#3F01", "#0080", "#3F00", "#0080", "#3F13", "#0000", "#00"],
+        ["#D62D", "#8B29", "#734E", "#D634", "#CB5F", "#13BE", "#BA55", "#7D3F", "#0000", "#803F", "#0000", "#803F", "#0000", "#803F", "#0900", "#0000", "#626F", "#6E65", "#5F48", "#6561", "#6400", "#0000", "#00A1", "#58C3", "#054F", "#2D28", "#94E1", "#2C3B", "#BDB8", "#BE92", "#BBC1", "#31A4", "#3C31", "#7FD3", "#BCA5", "#5AB0", "#3D8D", "#930F", "#BE9A", "#6C7C", "#3FFF", "#FF7F", "#3F02", "#0080", "#3F01", "#0080", "#3F12", "#0000", "#00"],
+        ["#0000", "#0000", "#2B00", "#0000", "#A4FC", "#1EBD", "#668E", "#81BB", "#B8FE", "#CCB1", "#5631", "#38AA", "#AC5D", "#6AB4", "#892B", "#A13D", "#C034", "#7F3F", "#0000", "#803F", "#0000", "#803F", "#0000", "#803F", "#0900", "#0000", "#626F", "#6E65", "#5F48", "#6561", "#6400", "#0000", "#006E", "#7821", "#82A1", "#58C3", "#0575", "#C3DF", "#BDF5", "#48CD", "#B8D7", "#4395", "#AF21", "#0A19", "#AA8B", "#CE33", "#B48A", "#4C77", "#3D72", "#887F", "#3F00", "#0080", "#3F00", "#0080", "#3F00", "#0080", "#3F0B", "#0000", "#00"]
+    ]
+};
+
+const PATCH_ADDRESSES = {
+    'Aimlock': [0x7148], 'AimBung': [0x7148], 'MagicBullet': [0x7148], 'AimDrag': [0x7148],
+    'AimNeck': [0x7148], 'AimNeckNguc': [0x7148], 'DauXuongCu': [0x6F30, 0xA128], 'AimCoDai': [0x6F30, 0x7648, 0xA218]
+};
+
+let deviceFingerprint = null;
+let currentKey = "";
+let currentFileBuffer = null;
+let currentFileName = "";
+let checkInterval = null;
+
+// 1. Lấy mã thiết bị
+(async () => {
+    try {
+        const fpPromise = FingerprintJS.load();
+        const fp = await fpPromise;
+        const result = await fp.get();
+        deviceFingerprint = result.visitorId;
+        document.getElementById('deviceIdDisplay').innerText = "ID Thiết bị: " + deviceFingerprint;
+        
+        const savedKey = localStorage.getItem("THIEN_AUTO_LOGIN");
+        if (savedKey) {
+            document.getElementById('keyInput').value = savedKey;
+            checkKey(true);
+        }
+    } catch (e) { document.getElementById('deviceIdDisplay').innerText = "ID Thiết bị: Lỗi"; }
+})();
+
+function formatTimeRemaining(ms) {
+    if (ms <= 0) return "Hết hạn";
+    const d = Math.floor(ms / (1000 * 60 * 60 * 24));
+    const h = Math.floor((ms % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((ms % (1000 * 60)) / 1000);
+    return `${d}d ${h}h ${m}m ${s}s`;
+}
+
+async function checkKey(isAutoLogin = false) {
+    const keyInput = document.getElementById('keyInput').value.trim().toUpperCase();
+    const errorMsg = document.getElementById('errorMsg');
+    
+    if (!keyInput) return errorMsg.innerText = "Vui lòng nhập Key!";
+    if (!keyInput.startsWith("THIEN")) return errorMsg.innerText = "Key phải bắt đầu bằng THIEN!";
+    if (!deviceFingerprint) return errorMsg.innerText = "Đang lấy mã thiết bị, chờ xíu...";
+
+    errorMsg.innerText = "Đang kiểm tra...";
+    
+    try {
+        const res = await fetch(`${API_URL}/auth`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ key: keyInput, fingerprint: deviceFingerprint })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+            currentKey = keyInput;
+            localStorage.setItem("THIEN_AUTO_LOGIN", currentKey);
+            
+            document.getElementById('currentKeyText').innerText = currentKey;
+            
+            document.getElementById('welcome-gif').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('welcome-gif').style.display = 'none';
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('contact-box').style.display = 'none';
+                document.getElementById('tool-box').style.display = 'block';
+            }, 2000);
+
+            if (checkInterval) clearInterval(checkInterval);
+            checkInterval = setInterval(() => {
+                const remaining = data.expireAt - Date.now();
+                document.getElementById('keyExpireText').innerText = formatTimeRemaining(remaining);
+                
+                if (remaining <= 0) {
+                    clearInterval(checkInterval);
+                    alert("⚠️ Key đã hết hạn!");
+                    localStorage.removeItem("THIEN_AUTO_LOGIN");
+                    location.reload();
+                }
+            }, 1000);
+
+        } else {
+            if (isAutoLogin) { localStorage.removeItem("THIEN_AUTO_LOGIN"); return; }
+            errorMsg.innerText = data.message;
+        }
+    } catch (e) { errorMsg.innerText = "Lỗi kết nối Server! Đợi 30s khởi động lại rồi thử."; }
+}
+
+function handleFileSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    currentFileName = file.name;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        currentFileBuffer = e.target.result;
+        document.getElementById('fileInfo').innerText = `Đã nạp: ${file.name} (${(file.size/1024).toFixed(2)} KB)`;
+        document.getElementById('downloadBtn').style.display = 'none';
+    };
+    reader.readAsArrayBuffer(file); 
+}
+
+function patchFeature(featureName) {
+    if (!currentFileBuffer) return alert("Vui lòng chọn file gốc trước!");
+    
+    const addresses = PATCH_ADDRESSES[featureName];
+    if (!addresses) return alert("Lỗi: Không tìm thấy địa chỉ Patch!");
+
+    try {
+        const fileBytes = new Uint8Array(currentFileBuffer);
+        
+        for (let i = 0; i < addresses.length; i++) {
+            const address = addresses[i];
+            let hexStr = "";
+            
+            if (Array.isArray(_0xC[featureName][0])) {
+                hexStr = C(_0xC[featureName][i]);
+            } else {
+                hexStr = C(_0xC[featureName]);
+            }
+
+            if (!hexStr) continue;
+
+            const patchBytes = new Uint8Array(hexStr.replace(/\s+/g, '').match(/.{1,2}/g).map(byte => parseInt(byte, 16)));
+
+            if (address + patchBytes.length > fileBytes.length) {
+                return alert(`Lỗi: Địa chỉ ${address.toString(16)} vượt quá dung lượng file!`);
+            }
+
+            for (let j = 0; j < patchBytes.length; j++) {
+                fileBytes[address + j] = patchBytes[j];
+            }
+        }
+
+        const patchedBlob = new Blob([fileBytes], { type: 'application/octet-stream' });
+        const downloadUrl = URL.createObjectURL(patchedBlob);
+        
+        const a = document.getElementById('downloadBtn');
+        a.href = downloadUrl;
+        a.download = currentFileName; 
+        a.style.display = 'block';
+        a.innerText = `TẢI FILE ĐÃ PATCH (${featureName.toUpperCase()})`;
+
+        alert(`✅ PATCH ${featureName.toUpperCase()} THÀNH CÔNG!`);
+    } catch (error) { alert("❌ LỖI: " + error.message); }
+}
+
+// Ẩn Splash
+setTimeout(() => {
+    const splash = document.getElementById('splash');
+    splash.style.opacity = '0';
+    setTimeout(() => splash.style.display = 'none', 500);
+}, 2000);
+</script>
+</body>
+</html>
